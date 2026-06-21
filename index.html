@@ -132,22 +132,190 @@
       <div class="absolute inset-0 bg-black/40 z-0"></div>
     </section>
 
-    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-12">
-      <div
-        class="flex items-baseline justify-between border-b border-gray-200 pb-4 mb-8"
-      >
-        <h2 class="text-xl font-bold uppercase tracking-wider">
-          Catalogue Selection
-        </h2>
-        <p id="productCount" class="text-xs font-mono text-gray-400">
-          0 Items Available
-        </p>
-      </div>
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-12 space-y-16">
+      <section>
+        <div
+          class="flex items-baseline justify-between border-b border-gray-200 pb-4 mb-8"
+        >
+          <h2 class="text-xl font-bold uppercase tracking-wider">
+            Catalogue Selection
+          </h2>
+          <p id="productCount" class="text-xs font-mono text-gray-400">
+            0 Items Available
+          </p>
+        </div>
 
-      <div
-        id="productGrid"
-        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-      ></div>
+        <div
+          id="productGrid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+        ></div>
+      </section>
+
+      <section class="max-w-2xl mx-auto w-full">
+        <div
+          class="bg-white border border-gray-100 rounded-xl p-6 md:p-8 shadow-sm"
+        >
+          <div class="border-b border-gray-100 pb-4 mb-6">
+            <h2 class="text-xl font-bold uppercase tracking-wider">
+              Delivery Profile
+            </h2>
+            <p class="text-xs text-gray-400 font-mono mt-1">
+              Set up your info for faster order processing.
+            </p>
+          </div>
+
+          <form id="profileForm" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="fullName"
+                  class="block text-[11px] uppercase font-mono tracking-wider text-gray-400 mb-1.5"
+                  >Full Name *</label
+                >
+                <input
+                  type="text"
+                  id="fullName"
+                  required
+                  placeholder="Sijan Shrestha"
+                  class="w-full bg-gray-50/50 border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-black focus:bg-white transition-colors"
+                />
+              </div>
+              <div>
+                <label
+                  for="phoneNumber"
+                  class="block text-[11px] uppercase font-mono tracking-wider text-gray-400 mb-1.5"
+                  >Phone Number *</label
+                >
+                <input
+                  type="tel"
+                  id="phoneNumber"
+                  required
+                  placeholder="+977 98XXXXXXXX"
+                  class="w-full bg-gray-50/50 border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-black focus:bg-white transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="emailAddress"
+                class="block text-[11px] uppercase font-mono tracking-wider text-gray-400 mb-1.5"
+                >Email Address *</label
+              >
+              <input
+                type="email"
+                id="emailAddress"
+                required
+                placeholder="you@example.com"
+                class="w-full bg-gray-50/50 border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-black focus:bg-white transition-colors"
+              />
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label
+                  for="streetAddress"
+                  class="block text-[11px] uppercase font-mono tracking-wider text-gray-400 mb-1.5"
+                  >Street Address *</label
+                >
+                <input
+                  type="text"
+                  id="streetAddress"
+                  required
+                  placeholder="House No., Street Name, Ward No."
+                  class="w-full bg-gray-50/50 border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-black focus:bg-white transition-colors"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label
+                    for="cityName"
+                    class="block text-[11px] uppercase font-mono tracking-wider text-gray-400 mb-1.5"
+                    >City *</label
+                  >
+                  <input
+                    type="text"
+                    id="cityName"
+                    required
+                    placeholder="Kathmandu"
+                    class="w-full bg-gray-50/50 border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-black focus:bg-white transition-colors"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="postalCode"
+                    class="block text-[11px] uppercase font-mono tracking-wider text-gray-400 mb-1.5"
+                    >Postal Code</label
+                  >
+                  <input
+                    type="text"
+                    id="postalCode"
+                    placeholder="44600"
+                    class="w-full bg-gray-50/50 border border-gray-200 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-black focus:bg-white transition-colors"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-6">
+              <h3
+                class="text-xs font-bold uppercase tracking-wider text-gray-900 mb-3"
+              >
+                Preferred Fit Baseline
+              </h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label
+                    for="topSize"
+                    class="block text-[10px] uppercase font-mono text-gray-400 mb-1"
+                    >Top Size</label
+                  >
+                  <select
+                    id="topSize"
+                    class="w-full bg-gray-50/50 border border-gray-200 rounded px-3 py-2 text-xs font-mono uppercase focus:outline-none focus:border-black focus:bg-white"
+                  >
+                    <option value="S">Small (S)</option>
+                    <option value="M" selected>Medium (M)</option>
+                    <option value="L">Large (L)</option>
+                    <option value="XL">Extra Large (XL)</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="bottomSize"
+                    class="block text-[10px] uppercase font-mono text-gray-400 mb-1"
+                    >Bottom Size</label
+                  >
+                  <select
+                    id="bottomSize"
+                    class="w-full bg-gray-50/50 border border-gray-200 rounded px-3 py-2 text-xs font-mono uppercase focus:outline-none focus:border-black focus:bg-white"
+                  >
+                    <option value="30">30</option>
+                    <option value="32" selected>32</option>
+                    <option value="34">34</option>
+                    <option value="36">36</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between gap-4">
+              <p
+                id="statusMessage"
+                class="hidden text-xs font-mono text-emerald-600 uppercase font-semibold"
+              >
+                Profile Saved Securely!
+              </p>
+              <button
+                type="submit"
+                class="ml-auto bg-black text-white text-xs uppercase font-bold tracking-widest px-6 py-3.5 rounded hover:bg-gray-800 transition-colors"
+              >
+                Save Profile
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
     </main>
 
     <div

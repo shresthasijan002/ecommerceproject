@@ -11,6 +11,7 @@ const PRODUCTS = [
 // 2. TRANSACTION GLOBAL APP INITIAL STATES
 let cart = [];
 let activeCategory = "All";
+const PROFILE_STORAGE_KEY = "thread_user_profile";
 
 // DOM Node Cache Mappings
 const productGrid = document.getElementById("productGrid");
@@ -21,6 +22,8 @@ const cartTotalPrice = document.getElementById("cartTotalPrice");
 const cartCountBadge = document.getElementById("cartCountBadge");
 const cartDrawer = document.getElementById("cartDrawer");
 const mobileMenu = document.getElementById("mobileMenu");
+const profileForm = document.getElementById("profileForm");
+const statusMessage = document.getElementById("statusMessage");
 
 // 3. RENDER ENGINE AND DISPLAY COMPONENT SCHEMAS
 function renderProducts() {
@@ -52,7 +55,6 @@ function renderProducts() {
 function renderCart() {
   const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
   
-  // Badge display modifier
   if (totalCount > 0) {
     cartCountBadge.textContent = totalCount;
     cartCountBadge.classList.remove("hidden");
@@ -67,7 +69,6 @@ function renderCart() {
     return;
   }
 
-  // Draw list rows template mappings loop
   cartItemsList.innerHTML = cart.map(item => `
     <div class="flex py-4 space-x-4 items-center">
       <img src="${item.image}" alt="${item.name}" class="w-14 h-16 object-cover rounded border shrink-0">
@@ -90,7 +91,27 @@ function renderCart() {
   cartTotalPrice.textContent = `Rs ${cartTotal.toLocaleString()}`;
 }
 
-// 4. ACTION HOOK TRANSACTION OPERATIONS PIPELINES
+// 4. DELIVERY PROFILE PRE-FILL LOGIC
+function hydrateProfileForm() {
+  const cachedData = localStorage.getItem(PROFILE_STORAGE_KEY);
+  if (!cachedData) return;
+
+  try {
+    const profile = JSON.parse(cachedData);
+    if (profile.fullName) document.getElementById("fullName").value = profile.fullName;
+    if (profile.phoneNumber) document.getElementById("phoneNumber").value = profile.phoneNumber;
+    if (profile.emailAddress) document.getElementById("emailAddress").value = profile.emailAddress;
+    if (profile.streetAddress) document.getElementById("streetAddress").value = profile.streetAddress;
+    if (profile.cityName) document.getElementById("cityName").value = profile.cityName;
+    if (profile.postalCode) document.getElementById("postalCode").value = profile.postalCode;
+    if (profile.topSize) document.getElementById("topSize").value = profile.topSize;
+    if (profile.bottomSize) document.getElementById("bottomSize").value = profile.bottomSize;
+  } catch (error) {
+    console.error("Profile state recovery failed:", error);
+  }
+}
+
+// 5. ACTION HOOK TRANSACTION OPERATIONS PIPELINES
 window.addToCart = function(id) {
   const product = PRODUCTS.find(p => p.id === id);
   const existingItem = cart.find(item => item.id === id);
@@ -120,7 +141,6 @@ window.updateQty = function(id, delta) {
 function changeCategory(category) {
   activeCategory = category;
   
-  // Highlight targeted navigation buttons globally matching custom criteria tokens arrays
   document.querySelectorAll('[data-filter]').forEach(btn => {
     if (btn.getAttribute('data-filter') === category) {
       btn.classList.add('active-nav', 'font-bold', 'text-black');
@@ -133,18 +153,44 @@ function changeCategory(category) {
   renderProducts();
 }
 
-// 5. EVENT HOOK AND BINDINGS INITIALIZATIONS LIFECYCLE ARRANGEMENT
+// 6. EVENT BINDINGS INITIALIZATION
 document.addEventListener("DOMContentLoaded", () => {
   renderProducts();
   renderCart();
+  hydrateProfileForm();
 
-  // Drawer interactions layout click hook configurations
+  // Open / Close Drawer Event Listeners
   document.getElementById("cartToggleBtn").addEventListener("click", () => cartDrawer.classList.remove("hidden"));
   document.getElementById("cartCloseBtn").addEventListener("click", () => cartDrawer.classList.add("hidden"));
   document.getElementById("cartBackdrop").addEventListener("click", () => cartDrawer.classList.add("hidden"));
   document.getElementById("mobileMenuBtn").addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
 
-  // Event delegation capture layout logic structure handling category click operations triggers safely
+  // Handle Profile Form Submission
+  if (profileForm) {
+    profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const profilePayload = {
+        fullName: document.getElementById("fullName").value.trim(),
+        phoneNumber: document.getElementById("phoneNumber").value.trim(),
+        emailAddress: document.getElementById("emailAddress").value.trim(),
+        streetAddress: document.getElementById("streetAddress").value.trim(),
+        cityName: document.getElementById("cityName").value.trim(),
+        postalCode: document.getElementById("postalCode").value.trim(),
+        topSize: document.getElementById("topSize").value,
+        bottomSize: document.getElementById("bottomSize").value,
+        timestamp: new Date().toISOString()
+      };
+
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profilePayload));
+
+      if (statusMessage) {
+        statusMessage.classList.remove("hidden");
+        setTimeout(() => statusMessage.classList.add("hidden"), 3000);
+      }
+    });
+  }
+
+  // Filter Click Routing Delegation
   document.body.addEventListener("click", (e) => {
     const filterBtn = e.target.closest("[data-filter]");
     if (filterBtn) {
