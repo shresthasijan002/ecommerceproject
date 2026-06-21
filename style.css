@@ -1,0 +1,29 @@
+/* Custom navigation micro-states */
+.nav-btn {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-btn:hover {
+  color: #000000;
+}
+
+.active-nav {
+  color: #000000;
+  font-weight: 700;
+}
+
+.active-nav::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #000000;
+}
+
+/* Base custom drawer layout transitions */
+#cartDrawer:not(.hidden) {
+  display: block;
+}

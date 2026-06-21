@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THREAD & CO. | Minimalist Streetwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-gray-50 text-gray-900 antialiased flex flex-col min-h-screen">
+    <header
+      class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between"
+      >
+        <a href="#" class="font-bold text-xl tracking-wider uppercase"
+          >THREAD & CO.</a
+        >
+
+        <nav
+          id="desktopNav"
+          class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-wider text-gray-600"
+        >
+          <button data-filter="All" class="nav-btn active-nav">All</button>
+          <button data-filter="Tops" class="nav-btn">Tops</button>
+          <button data-filter="Bottoms" class="nav-btn">Bottoms</button>
+          <button data-filter="Outerwear" class="nav-btn">Outerwear</button>
+        </nav>
+
+        <div class="flex items-center space-x-4">
+          <button
+            id="cartToggleBtn"
+            class="p-2 relative text-gray-700 hover:text-black transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.8"
+              stroke="currentColor"
+              class="w-6 h-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"
+              />
+            </svg>
+            <span
+              id="cartCountBadge"
+              class="hidden absolute -top-1 -right-1 bg-black text-white rounded-full text-[10px] font-bold w-5 h-5 flex items-center justify-center"
+              >0</span
+            >
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            class="md:hidden p-2 text-gray-700 hover:text-black"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-6 h-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-3 flex flex-col space-y-2"
+      >
+        <button
+          data-filter="All"
+          class="mobile-nav-btn text-left text-sm uppercase py-2 font-medium text-gray-600"
+        >
+          All
+        </button>
+        <button
+          data-filter="Tops"
+          class="mobile-nav-btn text-left text-sm uppercase py-2 font-medium text-gray-600"
+        >
+          Tops
+        </button>
+        <button
+          data-filter="Bottoms"
+          class="mobile-nav-btn text-left text-sm uppercase py-2 font-medium text-gray-600"
+        >
+          Bottoms
+        </button>
+        <button
+          data-filter="Outerwear"
+          class="mobile-nav-btn text-left text-sm uppercase py-2 font-medium text-gray-600"
+        >
+          Outerwear
+        </button>
+      </div>
+    </header>
+
+    <section
+      class="bg-gray-900 text-white py-20 px-4 text-center relative overflow-hidden"
+    >
+      <div class="max-w-3xl mx-auto relative z-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-gray-400 mb-3">
+          Spring Capsule Collection
+        </p>
+        <h1
+          class="text-4xl md:text-6xl font-extrabold uppercase tracking-tight mb-4"
+        >
+          Elegance in Utility
+        </h1>
+        <p class="text-gray-300 max-w-lg mx-auto text-sm mb-8">
+          Premium heavy fabrics designed for modern configurations.
+        </p>
+        <button
+          data-filter="All"
+          class="hero-shop-btn bg-white text-black px-6 py-3 text-xs uppercase font-bold tracking-wider hover:bg-gray-100 rounded"
+        >
+          Shop Everything
+        </button>
+      </div>
+      <div class="absolute inset-0 bg-black/40 z-0"></div>
+    </section>
+
+    <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-12">
+      <div
+        class="flex items-baseline justify-between border-b border-gray-200 pb-4 mb-8"
+      >
+        <h2 class="text-xl font-bold uppercase tracking-wider">
+          Catalogue Selection
+        </h2>
+        <p id="productCount" class="text-xs font-mono text-gray-400">
+          0 Items Available
+        </p>
+      </div>
+
+      <div
+        id="productGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+      ></div>
+    </main>
+
+    <div
+      id="cartDrawer"
+      class="fixed inset-0 z-50 overflow-hidden hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        id="cartBackdrop"
+        class="absolute inset-0 bg-gray-900/40 backdrop-blur-sm transition-opacity"
+      ></div>
+      <div class="absolute inset-y-0 right-0 max-w-full flex">
+        <aside class="w-screen max-w-md bg-white shadow-xl flex flex-col">
+          <div
+            class="px-4 py-6 bg-gray-50 border-b border-gray-200 flex items-center justify-between"
+          >
+            <h2 class="text-base font-bold uppercase tracking-wider">
+              Your Bag
+            </h2>
+            <button
+              id="cartCloseBtn"
+              class="p-2 text-gray-400 hover:text-black"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                class="w-5 h-5"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            id="cartItemsList"
+            class="flex-1 overflow-y-auto px-4 py-4 divide-y divide-gray-100"
+          ></div>
+
+          <div
+            id="cartFooter"
+            class="border-t border-gray-200 px-4 py-6 bg-gray-50 space-y-4 hidden"
+          >
+            <div class="flex items-center justify-between font-medium text-sm">
+              <span>Estimated Subtotal</span>
+              <span id="cartTotalPrice" class="font-mono font-bold text-base"
+                >Rs 0</span
+              >
+            </div>
+            <button
+              class="w-full bg-black text-white text-xs uppercase font-bold py-4 tracking-widest rounded hover:bg-gray-800 transition-colors"
+            >
+              Proceed to Checkout
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer class="bg-white border-t border-gray-100 py-6 mt-auto">
+      <div
+        class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-400 uppercase"
+      >
+        <p>&copy; 2026 Thread & Co. Studio Sandbox Lab.</p>
+        <p>Clean Stack Version Framework.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
